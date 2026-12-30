@@ -80,4 +80,4 @@
 
 本项目采用 [MIT](./LICENSE) 许可。第三方组件声明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)，许可证全文见 [licenses/](./licenses/)。
 
-群像设计工作室 TrushotSoft · hi@qunxiang.com.cn
+群像设计工作室 · hi@qunxiang.com.cn
