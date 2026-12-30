@@ -1,0 +1,138 @@
+--- a/src/build.rs
++++ b/src/build.rs
+@@ -64,13 +64,13 @@
+     ];
+ 
+     for file in files {
+-        assert!(Path::new(file).exists(), "C file is missing. Maybe you need to run `git submodule update --init`?");
+-        c.file(file);
++        assert!(root.join(file).exists(), "C file is missing. Maybe you need to run `git submodule update --init`?");
++        c.file(root.join(file));
+     }
+ 
+     if cfg!(feature = "icc_io") {
+-        c.file("vendor/jcicc.c");
+-        c.file("vendor/jdicc.c");
++        c.file(root.join("vendor/jcicc.c"));
++        c.file(root.join("vendor/jdicc.c"));
+     }
+ 
+     let abi = if cfg!(feature = "jpeg80_abi") {
+@@ -171,25 +171,25 @@
+ 
+     if cfg!(feature = "arith_enc") {
+         jconfig_h.write_all(b"#define C_ARITH_CODING_SUPPORTED 1\n").expect("write");
+-        c.file("vendor/jcarith.c");
++        c.file(root.join("vendor/jcarith.c"));
+     }
+     if cfg!(feature = "arith_dec") {
+         jconfig_h.write_all(b"#define D_ARITH_CODING_SUPPORTED 1\n").expect("write");
+-        c.file("vendor/jdarith.c");
++        c.file(root.join("vendor/jdarith.c"));
+     }
+ 
+     if cfg!(feature = "arith_enc") || cfg!(feature = "arith_dec") {
+-        c.file("vendor/jaricom.c");
++        c.file(root.join("vendor/jaricom.c"));
+     }
+ 
+     if cfg!(feature = "jpegtran") {
+-        c.file("vendor/transupp.c");
++        c.file(root.join("vendor/transupp.c"));
+     }
+ 
+     if cfg!(feature = "turbojpeg_api") {
+-        c.file("vendor/turbojpeg.c");
+-        c.file("vendor/jdatadst-tj.c");
+-        c.file("vendor/jdatasrc-tj.c");
++        c.file(root.join("vendor/turbojpeg.c"));
++        c.file(root.join("vendor/jdatadst-tj.c"));
++        c.file(root.join("vendor/jdatasrc-tj.c"));
+     }
+ 
+     // cfg!(target_arch) doesn't work for cross-compiling.
+@@ -235,39 +235,39 @@
+             if target_arch == "arm" || target_arch == "aarch64" {
+                 c.include(simd_dir.join("arm"));
+                 c.flag_if_supported("-mfpu=neon");
+-                c.file("vendor/simd/arm/jcgray-neon.c");
+-                c.file("vendor/simd/arm/jcphuff-neon.c");
+-                c.file("vendor/simd/arm/jcsample-neon.c");
+-                c.file("vendor/simd/arm/jdmerge-neon.c");
+-                c.file("vendor/simd/arm/jdsample-neon.c");
+-                c.file("vendor/simd/arm/jfdctfst-neon.c");
+-                c.file("vendor/simd/arm/jidctred-neon.c");
+-                c.file("vendor/simd/arm/jquanti-neon.c");
++                c.file(root.join("vendor/simd/arm/jcgray-neon.c"));
++                c.file(root.join("vendor/simd/arm/jcphuff-neon.c"));
++                c.file(root.join("vendor/simd/arm/jcsample-neon.c"));
++                c.file(root.join("vendor/simd/arm/jdmerge-neon.c"));
++                c.file(root.join("vendor/simd/arm/jdsample-neon.c"));
++                c.file(root.join("vendor/simd/arm/jfdctfst-neon.c"));
++                c.file(root.join("vendor/simd/arm/jidctred-neon.c"));
++                c.file(root.join("vendor/simd/arm/jquanti-neon.c"));
+             }
+ 
+             match target_arch.as_str() {
+                 "x86_64" => {
+                     c.flag_if_supported("-msse");
+-                    c.file("vendor/simd/x86_64/jsimd.c");
++                    c.file(root.join("vendor/simd/x86_64/jsimd.c"));
+                 },
+                 "x86" => {
+                     c.flag_if_supported("-msse");
+-                    c.file("vendor/simd/i386/jsimd.c");
++                    c.file(root.join("vendor/simd/i386/jsimd.c"));
+                 },
+-                "mips" => {c.file("vendor/simd/mips/jsimd.c");},
++                "mips" => {c.file(root.join("vendor/simd/mips/jsimd.c"));},
+                 "powerpc" | "powerpc64" => {
+                     c.flag_if_supported("-maltivec");
+-                    c.file("vendor/simd/powerpc/jsimd.c");
++                    c.file(root.join("vendor/simd/powerpc/jsimd.c"));
+                 },
+                 "arm" => {
+-                    c.file("vendor/simd/arm/aarch32/jchuff-neon.c");
+-                    c.file("vendor/simd/arm/jdcolor-neon.c");
+-                    c.file("vendor/simd/arm/jfdctint-neon.c");
+-                    c.file("vendor/simd/arm/aarch32/jsimd.c");
++                    c.file(root.join("vendor/simd/arm/aarch32/jchuff-neon.c"));
++                    c.file(root.join("vendor/simd/arm/jdcolor-neon.c"));
++                    c.file(root.join("vendor/simd/arm/jfdctint-neon.c"));
++                    c.file(root.join("vendor/simd/arm/aarch32/jsimd.c"));
+                 },
+                 "aarch64" => {
+-                    c.file("vendor/simd/arm/jidctfst-neon.c");
+-                    c.file("vendor/simd/arm/aarch64/jsimd.c");
++                    c.file(root.join("vendor/simd/arm/jidctfst-neon.c"));
++                    c.file(root.join("vendor/simd/arm/aarch64/jsimd.c"));
+                 },
+                 _ => {},
+             }
+@@ -288,7 +288,7 @@
+     drop(jconfig_h); // close the file
+ 
+     if !with_simd {
+-        c.file("vendor/jsimd_none.c");
++        c.file(root.join("vendor/jsimd_none.c"));
+     }
+ 
+     c.compile(&format!("mozjpeg{abi}"));
+@@ -340,7 +340,7 @@
+ }
+ 
+ #[cfg(feature = "nasm_simd")]
+-fn build_nasm(root: &Path, vendor_dir: &Path, out_dir: &Path, target_arch: &str, target_os: &str) -> Vec<PathBuf> {
++fn build_nasm(_root: &Path, vendor_dir: &Path, out_dir: &Path, target_arch: &str, target_os: &str) -> Vec<PathBuf> {
+     let mut n = nasm_rs::Build::new();
+     n.out_dir(out_dir);
+ 
+@@ -382,7 +382,7 @@
+         let included = path.extension().map_or(false, |e| e == "asm");
+         let excluded = path.file_name().map_or(true, |f| dont_compile.iter().any(|&e| e == f));
+         if included && !excluded {
+-            n.file(path.strip_prefix(root).unwrap_or(&path));
++            n.file(path);
+         }
+     }
+     n.compile_objects().expect("NASM build failed")

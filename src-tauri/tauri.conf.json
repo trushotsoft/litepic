@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "轻图 LitePic",
+  "version": "1.2.0",
+  "identifier": "com.qunxiang.litepic",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1421",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "轻图 LitePic",
+        "width": 960,
+        "height": 560,
+        "minHeight": 560,
+        "center": true,
+        "resizable": false,
+        "decorations": false,
+        "dragDropEnabled": true,
+        "backgroundColor": "#F7F8FAFF"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": [],
+    "category": "Utility",
+    "shortDescription": "本地图片批量压缩工具",
+    "publisher": "群像设计工作室",
+    "copyright": "© 群像设计工作室",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}
