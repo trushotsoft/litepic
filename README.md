@@ -4,7 +4,7 @@
 
 批量压缩图片，可按压缩级别或目标大小控制文件体积，支持 JPEG、PNG 与 WebP 互转。
 
-[下载最新版](https://github.com/TrushotSoft/litepic/releases/latest) · [更新日志](./CHANGELOG.md) · [反馈问题](https://github.com/TrushotSoft/litepic/issues) · [全部软件](https://www.qunxiang.com.cn/products/)
+[下载最新版](https://github.com/trushotsoft/litepic/releases/latest) · [更新日志](./CHANGELOG.md) · [反馈问题](https://github.com/trushotsoft/litepic/issues) · [全部软件](https://www.qunxiang.com.cn/products/)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 > 「默认压缩」与「压缩至指定大小」都会覆盖原图；「自定义压缩」在「输出模式」为「原地覆盖」时同样覆盖。处理前请保持「自动备份原图」开启（默认开启；「压缩至指定大小」始终备份），或将「自定义压缩」的输出模式改为「指定目录」。
 
-1. 打开[最新版发布页](https://github.com/TrushotSoft/litepic/releases/latest)，在 **Assets** 中下载以 `LitePic-setup-` 开头的安装包，双击运行并按向导完成安装。
+1. 打开[最新版发布页](https://github.com/trushotsoft/litepic/releases/latest)，在 **Assets** 中下载以 `LitePic-setup-` 开头的安装包，双击运行并按向导完成安装。
 2. 启动轻图，将图片或文件夹拖入窗口，也可点「添加文件」或「添加文件夹」。
 3. 选择压缩方式。「默认压缩」保持原名称、原格式；「自定义压缩」可设置输出模式、输出格式、压缩级别与最大尺寸；「压缩至指定大小」需填写目标大小与取舍策略。
 4. 点「开始压缩」，列表逐项显示原大小、新大小、节省比例与状态。
@@ -63,7 +63,7 @@
 
 ## 反馈
 
-请在 [Issues](https://github.com/TrushotSoft/litepic/issues) 中注明软件版本、系统版本、操作步骤与报错原文。截图请遮盖客户资料，勿上传原始图片。
+请在 [Issues](https://github.com/trushotsoft/litepic/issues) 中注明软件版本、系统版本、操作步骤与报错原文。截图请遮盖客户资料，勿上传原始图片。
 
 ## 许可
 
